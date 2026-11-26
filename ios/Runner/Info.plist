@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Luia necesita acceder a la cámara para hacer fotos de tus deseos y personalizar las imágenes de tu perfil y tus contactos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Luia necesita acceder a tus fotos para añadir imágenes a tus deseos, tu perfil y tus contactos.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
