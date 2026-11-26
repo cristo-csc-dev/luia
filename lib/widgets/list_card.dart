@@ -5,7 +5,6 @@ import 'package:luia/models/wish_list.dart';
 class ListCard extends StatelessWidget {
   final WishList wishList;
   final VoidCallback onTap;
-  final VoidCallback onShare;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final VoidCallback? onAdd; // Nueva opción para añadir un deseo directamente desde la tarjeta
@@ -14,7 +13,6 @@ class ListCard extends StatelessWidget {
     super.key,
     required this.wishList,
     required this.onTap,
-    required this.onShare,
     required this.onEdit,
     required this.onDelete,
     this.onAdd,
@@ -75,7 +73,6 @@ class ListCard extends StatelessWidget {
                         PopupMenuButton<String>(
                           onSelected: (value) {
                             if (value == 'edit') onEdit();
-                            if (value == 'share') onShare();
                             if (value == 'add') onAdd?.call();
                             if (value == 'delete') onDelete();
                           },
@@ -85,17 +82,9 @@ class ListCard extends StatelessWidget {
                               child: Text('Editar'),
                             ),
                             const PopupMenuItem<String>(
-                              value: 'share',
-                              child: Row(children: [Icon(Icons.share), SizedBox(width:12), Text('Compartir')]),
-                            ),
-                            const PopupMenuItem<String>(
                               value: 'add',
                               child: Text('Añadir deseo'),
                             ),
-                            // const PopupMenuItem<String>(
-                            //   value: 'share',
-                            //   child: Text('Compartir'),
-                            // ),
                             const PopupMenuItem<String>(
                               value: 'delete',
                               child: Text('Eliminar'),

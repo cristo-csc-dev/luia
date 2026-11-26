@@ -127,7 +127,6 @@ class FriendListOverviewState extends State<FriendListsOverviewScreen> {
                           context.go('/home/contacts/${_contact!.id}/lists/${list.id}');
                         },
                         onEdit: () {},
-                        onShare: () {},
                         onDelete: () {},
                       );
                     },

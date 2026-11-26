@@ -290,8 +290,12 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
     _commentController.clear();
   }
 
-  Future<void> _shareWish() async {
+  Future<void> _shareWish(BuildContext buttonContext) async {
     if (_wishItem == null) return;
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    final shareOrigin = box == null
+        ? null
+        : box.localToGlobal(Offset.zero) & box.size;
     final parts = <String>[];
     parts.add(_wishItem!.name);
     // Deep link to the app: if this wish belongs to a list, include the list path
@@ -319,7 +323,7 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
       if (_wishItem!.imageUrl != null && _wishItem!.imageUrl!.isNotEmpty && _wishItem!.imageUrl!.startsWith('http')) {
         final file = await DefaultCacheManager().getSingleFile(_wishItem!.imageUrl!);
         final xfile = XFile(file.path);
-        await Share.shareXFiles([xfile], text: shareText, subject: _wishItem!.name);
+        await Share.shareXFiles([xfile], text: shareText, subject: _wishItem!.name, sharePositionOrigin: shareOrigin);
         return;
       }
     } catch (e) {
@@ -327,7 +331,7 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
     }
 
     debugPrint('WishDetail: sharing text (fallback):\n$shareText');
-    Share.share(shareText, subject: _wishItem!.name);
+    await Share.share(shareText, subject: _wishItem!.name, sharePositionOrigin: shareOrigin);
   }
 
   @override
@@ -336,10 +340,12 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
       appBar: AppBar(
         title: const Text('Detalle'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.share),
-            onPressed: _shareWish,
-            tooltip: 'Compartir',
+          Builder(
+            builder: (buttonContext) => IconButton(
+              icon: const Icon(Icons.share),
+              onPressed: () => _shareWish(buttonContext),
+              tooltip: 'Compartir',
+            ),
           ),
           if (_wishList?.ownerId == UserAuth.instance.getCurrentUser().uid)
             IconButton(

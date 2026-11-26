@@ -70,6 +70,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1083554086475',
     projectId: 'luia-48689',
     storageBucket: 'luia-48689.firebasestorage.app',
-    iosBundleId: 'com.example.luia',
+    iosBundleId: 'com.luia',
   );
 }

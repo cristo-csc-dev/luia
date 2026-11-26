@@ -3,9 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:luia/auth/user_auth.dart';
 import 'package:luia/models/wish_item.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:flutter_cache_manager/flutter_cache_manager.dart';
-import 'package:cross_file/cross_file.dart';
 import 'package:luia/models/wish_list.dart';
 import 'package:luia/dao/wish_list_dao.dart';
 import 'package:luia/screens/wish/i_have_it_screen.dart';
@@ -339,44 +336,6 @@ class _WishCardState extends State<WishCard> {
                   if(showOptions)...[
                     PopupMenuButton<String>(
                       onSelected: (value) async {
-                        if (value == 'share') {
-                          final parts = <String>[];
-                          parts.add(wishItem.name);
-                          // Deep link to the app: use list path when available
-                          final baseLink = (wishList != null && (wishList.id?.isNotEmpty ?? false))
-                              ? 'https://www.luia.app/list/${wishList.id}/wish/${wishItem.id}'
-                              : 'https://www.luia.app/wish/${wishItem.id}';
-                          // Add UTM params including content and term
-                          final utmParams = {
-                            'utm_source': 'share',
-                            'utm_medium': 'app',
-                            'utm_campaign': 'share_button',
-                            'utm_content': (wishList != null) ? 'list_item' : 'global_item',
-                            'utm_term': wishItem.id,
-                          };
-                          final deepLink = Uri.parse(baseLink).replace(queryParameters: utmParams).toString();
-                          parts.add(deepLink);
-                          // Include notes as additional context (hide productUrl and imageUrl)
-                          if (wishItem.notes != null && wishItem.notes!.isNotEmpty) parts.add(wishItem.notes!);
-                          final shareText = parts.join('\n');
-
-                          // If there's a remote image, try to download and share it as EXTRA_STREAM
-                          try {
-                            // Log share text for debugging
-                            debugPrint('WishCard: sharing text:\n$shareText');
-                            if (wishItem.imageUrl != null && wishItem.imageUrl!.isNotEmpty && wishItem.imageUrl!.startsWith('http')) {
-                              final file = await DefaultCacheManager().getSingleFile(wishItem.imageUrl!);
-                              final xfile = XFile(file.path);
-                              await Share.shareXFiles([xfile], text: shareText, subject: wishItem.name);
-                              return;
-                            }
-                          } catch (e) {
-                            // ignore and fallback to text share
-                          }
-
-                          debugPrint('WishCard: sharing text (fallback):\n$shareText');
-                          await Share.share(shareText, subject: wishItem.name);
-                        }
                         if (value == 'edit') widget.onEdit?.call();
                         if (value == 'duplicate') await _duplicateToAnotherList();
                         if (value == 'delete') widget.onDelete?.call();
@@ -405,21 +364,13 @@ class _WishCardState extends State<WishCard> {
                       itemBuilder: (BuildContext context) =>
                           <PopupMenuEntry<String>>[
                             const PopupMenuItem<String>(
-                              value: 'share',
-                              child: Row(children: [Icon(Icons.share), SizedBox(width:12), Text('Compartir')]),
-                            ),
-                            const PopupMenuItem<String>(
                               value: 'edit',
                               child: Text('Editar'),
                             ),
                             PopupMenuItem<String>(
                               value: 'duplicate',
                               enabled: !_isDuplicating,
-                              child: const Row(children: [
-                                Icon(Icons.copy),
-                                SizedBox(width: 12),
-                                Text('Duplicar en otra lista'),
-                              ]),
+                              child: const Text('Duplicar en otra lista'),
                             ),
                             if (wishList != null && wishList.ownerId == UserAuth.instance.getCurrentUser().uid)
                               const PopupMenuItem<String>(

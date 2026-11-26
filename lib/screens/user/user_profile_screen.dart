@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luia/dao/user_dao.dart';
 import 'package:luia/utils/simple_image_cropper.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class UserProfileScreen extends StatefulWidget {
   const UserProfileScreen({super.key});
@@ -17,6 +18,22 @@ class UserProfileScreen extends StatefulWidget {
 
 class _UserProfileScreenState extends State<UserProfileScreen> {
   final _formKey = GlobalKey<FormState>();
+
+  Future<void> _openPrivacyPolicy() async {
+    try {
+      final opened = await launchUrl(
+        Uri.parse('https://luia-48689.web.app/privacy_policy.html'),
+        mode: LaunchMode.externalApplication,
+      );
+      if (opened) return;
+    } catch (_) {
+      // Show the same message if no browser can open the policy.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('No se ha podido abrir la política de privacidad.')),
+    );
+  }
   final _displayNameController = TextEditingController();
   final _displayEmailController = TextEditingController();
   final _photoUrlController = TextEditingController();
@@ -322,6 +339,11 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
               ),
               const SizedBox(height: 32),
               const Divider(),
+              TextButton.icon(
+                onPressed: _openPrivacyPolicy,
+                icon: const Icon(Icons.privacy_tip_outlined),
+                label: const Text('Política de privacidad'),
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
