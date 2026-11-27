@@ -22,6 +22,8 @@ workflows:
     name: iOS - IPA para App Store y TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
+    integrations:
+      app_store_connect: luia
     environment:
       flutter: 3.41.1
       xcode: latest
@@ -45,3 +47,8 @@ workflows:
       - build/ios/ipa/*.ipa
       - build/ios/archive/*.xcarchive
       - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
