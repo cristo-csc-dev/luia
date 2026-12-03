@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:luia/utils/shared_wish_link.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -299,17 +300,11 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
     final parts = <String>[];
     parts.add(_wishItem!.name);
     // Deep link to the app: if this wish belongs to a list, include the list path
-    final baseLink = (_wishList != null && (_wishList!.id?.isNotEmpty ?? false))
-      ? 'https://www.luia.app/list/${_wishList!.id}/wish/${_wishItem!.id}'
-      : 'https://www.luia.app/wish/${_wishItem!.id}';
-    final utmParams = {
-      'utm_source': 'share',
-      'utm_medium': 'app',
-      'utm_campaign': 'share_button',
-      'utm_content': (_wishList != null) ? 'list_detail' : 'global_detail',
-      'utm_term': _wishItem!.id,
-    };
-    final deepLink = Uri.parse(baseLink).replace(queryParameters: utmParams).toString();
+    final deepLink = sharedWishLink(
+      wishItemId: _wishItem!.id,
+      wishListId: _wishList?.id,
+      ownerId: _wishList?.ownerId,
+    ).toString();
     parts.add(deepLink);
     // Keep notes but hide productUrl and imageUrl from the shared text
     if (_wishItem!.notes != null && _wishItem!.notes!.isNotEmpty) {

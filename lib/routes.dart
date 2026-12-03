@@ -23,26 +23,31 @@ import 'package:luia/screens/wish/ihaveit_detail_screen.dart';
 // Resolver widget para localizar el owner de una wishlist por su id
 class _PublicListResolver extends StatelessWidget {
   final String wishListId;
-  const _PublicListResolver({super.key, required this.wishListId});
+  final String? wishItemId;
+  const _PublicListResolver({required this.wishListId, this.wishItemId});
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<QuerySnapshot<Map<String, dynamic>>>(
       future: FirebaseFirestore.instance
           .collectionGroup('wishlists')
-          .where(FieldPath.documentId, isEqualTo: wishListId)
-          .limit(1)
+          .where('privacy', isEqualTo: 'public')
           .get(),
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
-        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+        final matches = snapshot.data?.docs.where((doc) => doc.id == wishListId);
+        if (matches == null || matches.isEmpty) {
           return const Scaffold(body: Center(child: Text('Lista no encontrada')));
         }
-        final doc = snapshot.data!.docs.first;
+        final doc = matches.first;
         final ownerRef = doc.reference.parent.parent;
         final ownerId = ownerRef?.id ?? '';
+        if (wishItemId != null) {
+          return WishDetailScreen(userId: ownerId, wishListId: wishListId,
+              wishItemId: wishItemId!);
+        }
         return ListDetailScreen(userId: ownerId, wishListId: wishListId);
       },
     );
@@ -102,7 +107,12 @@ GoRouter getRouter(UserAuth userAuth) => GoRouter(
       builder: (context, state) {
         final wishListId = state.pathParameters['wishListId'] ?? '';
         final wishItemId = state.pathParameters['wishItemId'] ?? '';
-        return WishDetailScreen(wishListId: wishListId, wishItemId: wishItemId);
+        final ownerId = state.uri.queryParameters['ownerId'];
+        if (ownerId == null || ownerId.isEmpty) {
+          return _PublicListResolver(wishListId: wishListId, wishItemId: wishItemId);
+        }
+        return WishDetailScreen(userId: ownerId, wishListId: wishListId,
+            wishItemId: wishItemId);
       },
     ),
     GoRoute(

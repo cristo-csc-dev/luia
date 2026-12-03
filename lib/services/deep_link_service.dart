@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:luia/utils/shared_wish_link.dart';
 
 class DeepLinkService {
   final StreamController<Uri> _linkStreamController =
@@ -53,7 +54,7 @@ class DeepLinkService {
     }
     _lastHandledUri = uri;
 
-    final location = _locationFromUri(uri);
+    final location = locationFromSharedUri(uri);
     if (location.isEmpty) {
       debugPrint('DeepLinkService: resolved empty location for uri=$uri');
       return;
@@ -64,17 +65,4 @@ class DeepLinkService {
     router.go(location);
   }
 
-  String _locationFromUri(Uri uri) {
-    var path = uri.path;
-    if (path == '/' || path.isEmpty) {
-      path = '/home';
-    }
-
-    if (!path.startsWith('/home') && !path.startsWith('/login')) {
-      path = '/home$path';
-    }
-
-    final query = Uri(queryParameters: uri.queryParameters).query;
-    return query.isEmpty ? path : '$path?$query';
-  }
 }
