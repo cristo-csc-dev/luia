@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "luia-48689"
+  },
+  "targets": {
+    "luia-48689": {
+      "hosting": {
+        "landing": [
+          "luia-48689"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

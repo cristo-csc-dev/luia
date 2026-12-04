@@ -13,6 +13,25 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, text=True, **kwargs)
 
 
+def run_logged(args, log_path, env, secrets):
+    """Keep Flutter diagnostics in both the build console and artifacts."""
+    with log_path.open("w", encoding="utf-8") as log:
+        with subprocess.Popen(args, env=env, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True,
+                              encoding="utf-8", errors="replace") as process:
+            for line in process.stdout:
+                for secret in secrets:
+                    if secret:
+                        line = line.replace(secret, "[REDACTED]")
+                log.write(line)
+                log.flush()
+                print(line, end="", flush=True)
+            code = process.wait()
+    if code:
+        raise SystemExit(f"flutter drive falló con código {code}. "
+                         f"Consulta el error anterior o el artifact {log_path.name}.")
+
+
 def main():
     credentials = {key: os.environ.get(key, "") for key in
                    ("SCREENSHOT_EMAIL", "SCREENSHOT_PASSWORD")}
@@ -67,12 +86,11 @@ def main():
                     "active", "--wifiBars", "3", "--batteryState", "charged",
                     "--batteryLevel", "100")
                 env = dict(os.environ, SCREENSHOT_OUTPUT=str(output))
-                with (logs / f"{category}.log").open("w") as log:
-                    run("flutter", "drive", "--driver=test_driver/store_screenshots_driver.dart",
-                        "--target=integration_test/store_screenshots_test.dart",
-                        "-d", udid,
-                        f"--dart-define-from-file={defines}",
-                        env=env, stdout=log, stderr=subprocess.STDOUT)
+                run_logged(
+                    ["flutter", "drive", "--driver=test_driver/store_screenshots_driver.dart",
+                     "--target=integration_test/store_screenshots_test.dart",
+                     "-d", udid, f"--dart-define-from-file={defines}"],
+                    logs / f"{category}.log", env, credentials.values())
                 for name in ("01-inicio.png", "02-mis-listas.png"):
                     image = output / name
                     with image.open("rb") as file:
