@@ -19,7 +19,7 @@ samples, guidance on mobile development, and a full API reference.
 ## Compilar iOS con Codemagic desde Windows
 
 El repositorio incluye `codemagic.yaml`, con Flutter 3.41.1 (la version usada
-actualmente por este proyecto) y dos flujos que se ejecutan manualmente.
+actualmente por este proyecto) y tres flujos que se ejecutan manualmente.
 El flujo `ios-app-store` sube el IPA automaticamente a App Store Connect.
 El envio a revision y la publicacion en la tienda siguen siendo manuales.
 
@@ -78,3 +78,36 @@ este entorno Windows.
 Documentacion:
 - https://docs.codemagic.io/yaml-quick-start/building-a-flutter-app/
 - https://docs.codemagic.io/yaml-code-signing/signing-ios/
+
+### Capturas para App Store sin SSH
+
+Ejecuta el workflow manual **ios-screenshots**. No requiere certificados de firma
+ni publica una nueva versión de la app. Arranca simuladores compatibles de
+iPhone con Dynamic Island (pantalla mediana) y iPad de 13 pulgadas, y captura
+las pantallas reales de Inicio y Mis listas en vertical.
+
+Antes de ejecutarlo:
+
+1. Prepara una cuenta de demostración en Luia con email verificado y listas
+   con contenido de ejemplo. El test no crea ni borra listas o productos.
+2. En las variables de entorno de Codemagic crea el grupo **screenshots**.
+   Añade **SCREENSHOT_EMAIL** y **SCREENSHOT_PASSWORD**, marcando ambos
+   como secretos. Usa solo contenido que quieras mostrar públicamente.
+3. Sube los cambios del workflow, `integration_test`, `test_driver`, `scripts`
+   y las dependencias a tu repositorio y ejecuta **ios-screenshots**.
+4. Descarga **store-screenshots.zip** desde **Artifacts** del build.
+   Contiene las carpetas `iphone-dynamic-island-medium` e `ipad-13`, con dos
+   PNG por dispositivo. Revisa las imágenes y súbelas a sus apartados de
+   App Store Connect.
+
+El script selecciona un modelo disponible compatible y comprueba las dimensiones:
+1179 × 2556 o 1206 × 2622 para iPhone, y 2064 × 2752 o 2048 × 2732 para iPad.
+Si no hay simuladores compatibles, falla con un mensaje; no redimensiona las
+capturas. Los logs de cada dispositivo y el inventario de simuladores quedan
+en `build/screenshot-logs`, disponibles también como artifacts.
+
+Los datos de acceso se pasan mediante un archivo temporal que se elimina al
+terminar. Solo se compilan en la app de pruebas, no en el workflow del IPA.
+Los tests requieren Firebase accesible y una cuenta con listas: fallan si
+detectan errores de carga o no encuentran listas, en lugar de generar una
+captura vacía de Mis listas. No necesitan Riverpod ni golden tests.

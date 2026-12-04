@@ -13,7 +13,7 @@ import 'package:luia/services/deep_link_service.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-void main() async {
+Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -94,6 +94,7 @@ class _MyAppState extends State<MyApp> {
 
     return MaterialApp.router(
       title: 'Luia',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         primarySwatch: Colors.blueGrey,
         visualDensity: VisualDensity.adaptivePlatformDensity,

@@ -1,4 +1,27 @@
 workflows:
+  ios-screenshots:
+    name: iOS - capturas App Store (iPhone e iPad)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      flutter: 3.41.1
+      xcode: latest
+      cocoapods: default
+      groups:
+        - screenshots
+    scripts:
+      - name: Obtener dependencias Flutter
+        script: flutter pub get
+      - name: Instalar dependencias iOS
+        script: cd ios && pod install
+      - name: Capturar iPhone con Dynamic Island e iPad de 13 pulgadas
+        script: python3 scripts/ios_screenshots.py
+    artifacts:
+      - build/store-screenshots.zip
+      - build/store-screenshots/**/*.png
+      - build/screenshot-logs/**
+      - /tmp/xcodebuild_logs/*.log
+
   ios-unsigned:
     name: iOS - comprobar compilacion sin firma
     instance_type: mac_mini_m2
