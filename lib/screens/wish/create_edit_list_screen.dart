@@ -206,8 +206,6 @@ class _CreateEditListScreenState extends State<CreateEditListScreen> {
                     ),
                 ),
               ),
-              const SizedBox(height: 16),
-              const Center(child: Text('Elige un icono', style: TextStyle(color: Colors.grey))),
               const SizedBox(height: 12),
               const SizedBox(height: 24),
               TextFormField(

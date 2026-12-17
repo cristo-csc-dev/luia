@@ -38,6 +38,7 @@
             <option value="$USER_HOME$/AppData/Local/Pub/Cache/hosted/pub.dev/sqflite_android-2.4.2+2/android" />
             <option value="$USER_HOME$/AppData/Local/Pub/Cache/hosted/pub.dev/url_launcher_android-6.3.28/android" />
             <option value="$USER_HOME$/dev/bin/flutter/packages/flutter_tools/gradle" />
+            <option value="$USER_HOME$/dev/bin/flutter/packages/integration_test/android" />
           </set>
         </option>
       </GradleProjectSettings>
