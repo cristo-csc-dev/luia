@@ -6,6 +6,7 @@ import 'package:luia/screens/contacts/create_contact_request_screen.dart';
 import 'package:luia/screens/contacts/edit_contact_screen.dart';
 import 'package:luia/screens/contacts/friend_list_overview_screen.dart';
 import 'package:luia/screens/home_screen.dart';
+import 'package:luia/screens/reyes_welcome_screen.dart';
 import 'package:luia/screens/login/create_user_screen.dart';
 import 'package:luia/screens/login/email_verification_screen.dart';
 import 'package:luia/screens/login/login_screen.dart';
@@ -139,7 +140,7 @@ GoRouter getRouter(UserAuth userAuth) => GoRouter(
     // Home
     GoRoute(
       path: '/home',
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const ReyesWelcomeScreen(child: HomeScreen()),
       routes: [
         GoRoute(
           path: '/signup',

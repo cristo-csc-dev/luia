@@ -14,25 +14,38 @@ class _CreateContactRequestScreenState extends State<CreateContactRequestScreen>
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _messageController = TextEditingController();
+  String _senderEmail = '';
+  bool _isMessageCustomized = false;
+
+  String get _senderName {
+    final name = _nameController.text.trim();
+    return name.isNotEmpty ? name : _senderEmail;
+  }
+
+  void _updateDefaultMessage() {
+    if (_isMessageCustomized) return;
+    final name = _senderName;
+    final defaultName = name.isNotEmpty ? name : 'un amigo';
+    _messageController.text =
+        'Hola, soy $defaultName. ¿Me agregas como luia-contacto?';
+  }
 
   @override
   void initState() {
     super.initState();
     final currentUser = UserAuth.instance.getCurrentUser();
-    // Asigna el nombre de usuario actual o un alias por defecto
-    _nameController.text = currentUser.displayName ?? currentUser.email?? '';
-
-    // Prepara el mensaje por defecto
-    final defaultName = currentUser.displayName ?? 'un amigo';
-    _messageController.text =
-        'Hola, soy $defaultName. ¿Me agregas como luia-contacto?';
+    _senderEmail = currentUser.email?.trim() ?? '';
+    final name = currentUser.displayName?.trim() ?? '';
+    _nameController.text = name.isNotEmpty ? name : _senderEmail;
+    _updateDefaultMessage();
+    _nameController.addListener(_updateDefaultMessage);
   }
 
   void _addContact() async {
     // Aquí es donde se conectará con la base de datos o el servicio
     // para añadir el contacto. Por ahora, solo imprimimos los datos.
-    final name = _nameController.text;
-    final email = _emailController.text;
+    final name = _senderName;
+    final email = _emailController.text.trim();
     final message = _messageController.text;
     
     //try {
@@ -57,8 +70,10 @@ class _CreateContactRequestScreenState extends State<CreateContactRequestScreen>
 
   @override
   void dispose() {
+    _nameController.removeListener(_updateDefaultMessage);
     _nameController.dispose();
     _emailController.dispose();
+    _messageController.dispose();
     super.dispose();
   }
 
@@ -107,6 +122,7 @@ class _CreateContactRequestScreenState extends State<CreateContactRequestScreen>
               const SizedBox(height: 16),
               TextFormField(
                 controller: _messageController,
+                onChanged: (_) => _isMessageCustomized = true,
                 decoration: const InputDecoration(
                   labelText: 'Mensaje personalizado (opcional)',
                   border: OutlineInputBorder(),
