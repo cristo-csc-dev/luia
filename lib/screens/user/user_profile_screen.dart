@@ -22,7 +22,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
   Future<void> _openPrivacyPolicy() async {
     try {
       final opened = await launchUrl(
-        Uri.parse('https://luia-48689.web.app/privacy_policy.html'),
+        Uri.parse('https://luia.app/privacy_policy.html'),
         mode: LaunchMode.externalApplication,
       );
       if (opened) return;

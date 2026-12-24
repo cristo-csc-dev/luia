@@ -430,7 +430,7 @@ export const sendWelcomeEmail = functions.auth.user().onCreate(async (user) => {
   try {
     // Generamos el link oficial de verificación
     const link = await admin.auth().generateEmailVerificationLink(email, {
-      url: "https://luia-48689.firebaseapp.com",
+      url: "https://luia-48689.firebaseapp.com/email-verified/",
       handleCodeInApp: false,
     });
 
@@ -493,7 +493,7 @@ export const sendCustomPasswordReset = functions
         // Nota: 'url' es a donde quieres que se redirija
         // al usuario tras cambiar la clave (opcional)
         const link = await admin.auth().generatePasswordResetLink(email, {
-          url: "https://luia-48689.firebaseapp.com",
+          url: "https://luia-48689.firebaseapp.com/password-reset/",
           handleCodeInApp: false,
         });
 

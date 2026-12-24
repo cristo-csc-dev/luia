@@ -31,6 +31,8 @@ dependencies:
   web: ^1.1.1
   flutter:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   uuid: ^4.0.0 # <--- Añade esta línea
   url_launcher: ^6.2.5 # <--- Añade esta línea para abrir URLs
 

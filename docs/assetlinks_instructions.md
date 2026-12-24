@@ -10,11 +10,11 @@ Pasos para publicar `assetlinks.json` para Android App Links
 
   keytool -list -v -keystore path/to/your/keystore.jks -alias yourKeyAlias
 
-Copia la línea `SHA256:` mostrada y pégala en `public_landing/.well-known/assetlinks.json` reemplazando `REPLACE_WITH_SHA256_FINGERPRINT`.
+Copia la línea `SHA256:` mostrada y pégala en `hostinger/public_html/.well-known/assetlinks.json` sin quitar las firmas vigentes. Comprueba también el certificado de firma de Google Play.
 
 2) Colocar `assetlinks.json` en https://www.luia.app/.well-known/assetlinks.json
 
-- Si el sitio está generado desde `public_landing`, asegúrate de que el archivo se despliegue en la ruta `/.well-known/assetlinks.json`.
+- Si el sitio está generado desde `hostinger/public_html`, asegúrate de que el archivo se despliegue en la ruta `/.well-known/assetlinks.json`.
 
 3) Verificar App Link en Android
 

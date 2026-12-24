@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
 
+  if (kIsWeb) usePathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
   if (kIsWeb && kReleaseMode) {
     ErrorWidget.builder = (details) {

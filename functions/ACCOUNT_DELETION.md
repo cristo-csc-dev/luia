@@ -1,7 +1,7 @@
 # Eliminación de cuentas
 
 - Ruta en Flutter y enlace público: `https://www.luia.app/home/profile/delete-account`.
-- Android abre la ruta con el App Link ya registrado; Hosting sirve la página HTML del mismo directorio cuando se abre en un navegador.
+- Android abre la ruta con el App Link ya registrado; Hostinger sirve la página HTML del mismo directorio cuando se abre en un navegador.
 - Entrar en la URL no ejecuta el borrado. Se requiere inicio de sesión con email/contraseña, confirmación explícita y autenticación de los últimos cinco minutos.
 - `deleteMyAccount` toma el UID exclusivamente del token Firebase. Nunca acepta un UID de destino del cliente.
 - El servidor elimina el árbol privado del usuario, las copias de sus datos de contacto/notificaciones, sus comentarios y eventos, y sus referencias en eventos y listas ajenas. Los productos utilizados por otras cuentas permanecen sin vínculo con la cuenta eliminada.
@@ -23,10 +23,10 @@ Los tests cubren los rechazos de seguridad del callable y el flujo web con petic
 
 ## Publicación
 
-Publicar la función nueva, los tres triggers que comprueban cuentas en eliminación y el Hosting:
+Desde la raíz del proyecto, publica la función y sus tres triggers. Sube también hostinger/public_html al dominio público según [la guía](../docs/deployment.md).
 
 ```powershell
-firebase deploy --only functions:deleteMyAccount,functions:syncItemsToGlobalList,functions:onNewContactRequest,functions:onContactRequestStatusUpdate,hosting:landing
+firebase deploy --only functions:deleteMyAccount,functions:syncItemsToGlobalList,functions:onNewContactRequest,functions:onContactRequestStatusUpdate --project luia-48689
 ```
 
 Distribuir también la nueva versión Flutter para que aparezca el botón del perfil. La web usa la configuración pública de Firebase ya existente en `firebase_options.dart`.

@@ -16,7 +16,7 @@ function page(responses = []) {
   }]));
   const calls = [];
   const html = readFileSync(join(__dirname,
-    '../../public_landing/home/profile/delete-account/index.html'), 'utf8');
+    '../../hostinger/public_html/home/profile/delete-account/index.html'), 'utf8');
   runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], {
     document: {getElementById: (id) => elements[id]},
     fetch: async (url, options) => {

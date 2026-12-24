@@ -1,0 +1,6 @@
+DirectoryIndex index.php index.html
+AddType application/json .json
+RewriteEngine On
+
+# El navegador conserva la consulta original (ownerId y parámetros UTM).
+RewriteRule ^(wish/[^/]+|list/[^/]+(?:/wish/[^/]+)?)/?$ https://app.luia.app/$1 [R=302,L]
