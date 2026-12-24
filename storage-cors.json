@@ -6,9 +6,15 @@
     "maxAgeSeconds": 3600
   },
   {
-    "origin": ["https://luia-48689.web.app", "https://luia-48689.firebaseapp.com", "https://www.luia.app"],
+    "origin": ["https://luia-48689.web.app", "https://luia-48689.firebaseapp.com", "https://www.luia.app", "https://luia-app.web.app"],
     "method": ["GET", "HEAD"],
     "responseHeader": ["Content-Type", "Accept", "Origin", "Range"],
+    "maxAgeSeconds": 3600
+  },
+  {
+    "origin": ["https://app.luia.app"],
+    "method": ["GET", "HEAD", "PUT", "POST", "DELETE"],
+    "responseHeader": ["Content-Type", "Authorization", "X-Requested-With", "Accept", "Origin", "Range"],
     "maxAgeSeconds": 3600
   }
 ]

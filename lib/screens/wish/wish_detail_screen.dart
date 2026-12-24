@@ -3,6 +3,7 @@ import 'package:luia/utils/shared_wish_link.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:luia/widgets/web_content.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,7 +17,8 @@ import 'package:luia/models/wish_list.dart'; // Asegúrate de que este import se
 import 'package:uuid/uuid.dart';
 import 'package:luia/utils/simple_image_cropper.dart';
 
-import 'package:luia/utils/webview_capture.dart';
+import 'package:luia/utils/webview_capture.dart'
+    if (dart.library.js_interop) 'package:luia/utils/browser_capture.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -751,7 +753,7 @@ class _WishDetailScreenState extends State<WishDetailScreen> {
                   ],
                 ),
               ),
-            ),
+            ).centerOnWideWeb(context),
     );
   }
 }

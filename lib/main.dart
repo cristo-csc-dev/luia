@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:luia/auth/user_auth.dart';
 import 'firebase_options.dart';
@@ -16,6 +17,21 @@ final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
+  if (kIsWeb && kReleaseMode) {
+    ErrorWidget.builder = (details) {
+      debugPrint('Error de interfaz: ${details.exceptionAsString()}\n${details.stack}');
+      return const ColoredBox(
+        color: Colors.white,
+        child: Center(
+          child: Text(
+            'No se pudo mostrar esta sección. Recarga la página.',
+            textDirection: TextDirection.ltr,
+            style: TextStyle(inherit: false, color: Colors.black, fontSize: 16),
+          ),
+        ),
+      );
+    };
+  }
 
   try {
     final firebaseOptions = DefaultFirebaseOptions.currentPlatform;
@@ -23,12 +39,14 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: firebaseOptions,
     );
-    // Esta es la línea mágica para Flutter
     FirebaseFirestore.instance.settings = const Settings(
       persistenceEnabled: true,
     );
-    // Para ver logs detallados de la red y permisos:
-    FirebaseFirestore.setLoggingEnabled(true);
+    // En web el logger estático abre Firestore con opciones predeterminadas
+    // antes de que la primera consulta aplique la caché persistente.
+    if (!kIsWeb) {
+      await FirebaseFirestore.setLoggingEnabled(true);
+    }
   } on FirebaseException catch (e) {
     if (e.code != 'duplicate-app') {
       rethrow;

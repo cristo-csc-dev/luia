@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:luia/widgets/web_content.dart';
 import 'package:luia/dao/wish_list_dao.dart';
 import 'package:luia/models/wish_item.dart';
 import 'package:uuid/uuid.dart';
@@ -644,7 +645,7 @@ class _AddWishScreenState extends State<AddWishScreen> {
                     ),
                 ],
               ),
-            ),
+            ).centerOnWideWeb(context),
     );
   }
 

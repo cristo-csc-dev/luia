@@ -40,14 +40,12 @@ class UserAuth extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<UserCredential> signIn(String user, String password) async {
-    UserCredential userCredential = await _getInstance().signInWithEmailAndPassword(
+  Future<UserCredential> signIn(String user, String password) {
+    // authStateChanges notifica a GoRouter cuando Firebase confirma la sesión.
+    return _getInstance().signInWithEmailAndPassword(
       email: user,
       password: password,
     );
-    _isAuthenticated = true;
-    notifyListeners();
-    return userCredential;
   }
 
   bool isUserAuthenticated() {

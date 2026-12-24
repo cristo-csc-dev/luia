@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:luia/widgets/web_content.dart';
 import 'package:luia/auth/user_auth.dart';
 import 'package:luia/dao/wish_list_dao.dart';
 import 'package:luia/models/contact.dart';
@@ -203,7 +204,7 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
         ? FloatingActionButton(
             onPressed: _addWishItem,
             child: const Icon(Icons.add),
-          )
+          ).alignWithWebContent(context)
         : null,
       body: _isLoading
           ? Container(
@@ -274,7 +275,7 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
             ),
           ),
         ],
-      ),
+      ).centerOnWideWeb(context),
     );
   }
 }

@@ -5,7 +5,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:luia/dao/wish_list_dao.dart';
 import 'package:luia/utils/simple_image_cropper.dart';
-import 'package:luia/utils/webview_capture.dart';
+import 'package:luia/utils/webview_capture.dart'
+    if (dart.library.js_interop) 'package:luia/utils/browser_capture.dart';
 import 'package:uuid/uuid.dart';
 
 class IHaveItScreen extends StatefulWidget {

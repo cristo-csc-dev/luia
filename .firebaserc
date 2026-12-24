@@ -5,6 +5,9 @@
   "targets": {
     "luia-48689": {
       "hosting": {
+        "app": [
+          "luia-app"
+        ],
         "landing": [
           "luia-48689"
         ]

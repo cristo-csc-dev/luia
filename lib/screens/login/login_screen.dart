@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
+import 'package:luia/widgets/web_content.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_functions/cloud_functions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luia/auth/user_auth.dart';
 import 'package:luia/dao/user_dao.dart';
@@ -22,8 +22,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-
   Future<void> _signInWithEmailAndPassword() async {
     setState(() {
       _isLoading = true;
@@ -31,30 +29,24 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-      await UserAuth.instance.signIn(
-        _emailController.text,
+      final email = _emailController.text.trim();
+      final credential = await UserAuth.instance.signIn(
+        email,
         _passwordController.text,
       );
-
-      if(await UserDao().getUserById(UserAuth.instance.getCurrentUser().uid) == null) {
-        await UserDao().createUser(_auth.currentUser!.uid, _emailController.text, _auth.currentUser!.displayName ?? "Sin nombre");
-      }
-      // After successful sign-in, navigate to original requested location if present
-      if (mounted) {
-        final from = widget.from;
-        if (from != null && from.isNotEmpty) {
-          try {
-            final decoded = Uri.decodeComponent(from);
-            context.go(decoded);
-            return;
-          } catch (_) {
-            // fallthrough to home
-          }
-        }
-        context.go('/home');
+      // GoRouter puede haber cerrado el formulario mientras Firebase respondía.
+      final user = credential.user!;
+      if (await UserDao().getUserById(user.uid) == null &&
+          FirebaseAuth.instance.currentUser?.uid == user.uid) {
+        await UserDao().createUser(
+          user.uid,
+          user.email ?? email,
+          user.displayName ?? 'Sin nombre',
+        );
       }
 
     } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
       String message;
       if (e.code == 'user-not-found' || e.code == 'wrong-password' || e.code == 'invalid-credential') {
         message = 'Usuario o contraseña incorrectos.';
@@ -65,6 +57,10 @@ class _LoginScreenState extends State<LoginScreen> {
         _errorMessage = message;
       });
     } catch (e) {
+      if (!mounted) {
+        debugPrint('Error al preparar el perfil: ${e.runtimeType}');
+        return;
+      }
       setState(() {
         _errorMessage = e.toString();
       });
@@ -243,7 +239,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),]
           ],
         ),
-      ),
+      ).centerOnWideWeb(context, maxWidth: 480),
     );
   }
 

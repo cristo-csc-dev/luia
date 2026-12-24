@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:luia/widgets/web_content.dart';
 import 'package:luia/auth/user_auth.dart';
 import 'package:luia/dao/user_dao.dart';
 import 'package:luia/dao/wish_list_dao.dart';
@@ -274,7 +275,7 @@ class _CreateEditListScreenState extends State<CreateEditListScreen> {
             ],
           ),
         ),
-      ),
+      ).centerOnWideWeb(context),
     );
   }
 }
