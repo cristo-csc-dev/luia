@@ -1,3 +1,4 @@
+import 'package:luia/widgets/luia_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:luia/auth/user_auth.dart';
@@ -98,7 +99,7 @@ class _CommentsDialogState extends State<CommentsDialog> {
                         return const Center(child: Text('Error al cargar comentarios'));
                       }
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const Center(child: LuiaLoader(label: 'Cargando comentarios'));
                       }
 
                       final docs = snapshot.data?.docs ?? [];

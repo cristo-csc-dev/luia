@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="-10 -10 120 120">
+<title>Luia · Cargando</title>
+<defs>
+<radialGradient id="purple" cx=".5" cy=".325" r=".68">
+<stop stop-color="#6500DC"/><stop offset=".61" stop-color="#4000AB"/><stop offset="1" stop-color="#240065"/>
+</radialGradient>
+<radialGradient id="gold"><stop stop-color="#ffb533"/><stop offset="1" stop-color="#ffb533" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="50" cy="50" r="50" fill="url(#purple)"/>
+<path fill="white" d="M59 13L36 73L77 48L77 48L48 57Z">
+<animate attributeName="d" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.44;.7;1" keySplines=".42 0 .58 1;0 0 .58 1;0 0 1 1" values="M59 13L59 13L59 13L59 13L59 13Z;M59 13L36 73L36 73L48 57L48 57Z;M59 13L36 73L77 48L77 48L48 57Z;M59 13L36 73L77 48L77 48L48 57Z"/>
+<animate attributeName="opacity" dur="1.8s" repeatCount="indefinite" keyTimes="0;.87;1" values="1;1;0"/>
+</path>
+<g opacity="0">
+<animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.44;.7;1" keySplines=".42 0 .58 1;0 0 .58 1;0 0 1 1" values="59 13;42 65;77 48;77 48"/>
+<animate attributeName="opacity" dur="1.8s" repeatCount="indefinite" keyTimes="0;.06;.68;.77;1" values="0;1;1;0;0"/>
+<circle r="9.6" fill="url(#gold)"/><circle r="2.8" fill="#ffeeaa"/>
+</g></svg>

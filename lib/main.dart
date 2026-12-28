@@ -90,12 +90,13 @@ class _MyAppState extends State<MyApp> {
 
     _deepLinkSubscription = _deepLinkService.linkStream.listen((uri) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        debugPrint('MyApp: deep-link event: $uri');
+        if (!mounted) return;
         final linkContext = _router.routerDelegate.navigatorKey.currentContext;
         if (linkContext != null) {
           _deepLinkService.handleUri(uri, linkContext);
         }
       });
+      WidgetsBinding.instance.ensureVisualUpdate();
     });
 
     _deepLinkService.init();

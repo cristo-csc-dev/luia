@@ -26,7 +26,7 @@ Publica build/web en luia-app.web.app y luia-app.firebaseapp.com, además del do
 Sigue [la guía de Hostinger](../hostinger/README.md). El contacto de privacidad y soporte es support@luia.app. Haz copia de la web anterior. Comprueba que luia.app y www.luia.app sirvan la web desde Hostinger antes de activar las redirecciones de Firebase para evitar bucles.
 
 - Abre /privacy_policy.html, /soporte.html y /home/profile/delete-account/ en el dominio público.
-- Comprueba que https://www.luia.app/.well-known/assetlinks.json responde con JSON y estado 200 sin redirección. Revisa [las firmas Android](assetlinks_instructions.md).
+- Comprueba en ambos dominios que https://app.luia.app/.well-known/assetlinks.json y https://www.luia.app/.well-known/assetlinks.json responden con JSON y estado 200 sin redirección. Revisa [las firmas Android](assetlinks_instructions.md).
 - Abre en navegador un enlace /wish/ID y otro /list/ID/wish/ID?ownerId=USUARIO con datos de prueba. Verifica que se conservan los parámetros hasta después del inicio de sesión.
 - Si la clave web tiene restricciones de origen, comprueba los dos dominios públicos para el acceso a Identity Toolkit. Prueba el borrado completo solo en un entorno de prueba.
 

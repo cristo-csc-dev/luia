@@ -11,7 +11,7 @@ Uri sharedWishLink({
 }) {
   return Uri(
     scheme: 'https',
-    host: 'www.luia.app',
+    host: 'app.luia.app',
     pathSegments: wishListId == null
         ? ['wish', wishItemId]
         : ['list', wishListId, 'wish', wishItemId],
