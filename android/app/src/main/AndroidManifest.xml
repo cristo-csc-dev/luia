@@ -51,7 +51,13 @@
                 <data android:mimeType="text/x-vcard" />
                 <data android:mimeType="*/*" /> <!-- Para cualquier otro tipo de archivo -->
             </intent-filter>
-            <!-- Android App Link: abre https://www.luia.app directamente en la app when verified -->
+            <!-- Verify the application domain and keep legacy shared URLs working. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="app.luia.app" />
+            </intent-filter>
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

@@ -1,3 +1,4 @@
+import 'package:luia/widgets/luia_loader.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -480,11 +481,7 @@ class _AddToListDialogState extends State<_AddToListDialog> {
         ElevatedButton(
           onPressed: _isCreating ? null : _createAndSelectList,
           child: _isCreating
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
+              ? const LuiaLoader(size: 18, label: 'Creando lista')
               : const Text('Crear y usar'),
         ),
       ],

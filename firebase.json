@@ -1,4 +1,7 @@
 {
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "functions": [
     {
       "source": "functions",
@@ -64,7 +67,10 @@
       "public": "build/web",
       "ignore": [
         "firebase.json",
-        "**/.*",
+        "**/.htaccess",
+        "**/.last_build_id",
+        "**/.git/**",
+        "**/.env*",
         "**/node_modules/**"
       ],
       "rewrites": [
@@ -72,7 +78,8 @@
           "source": "**",
           "destination": "/index.html"
         }
-      ]
+      ],
+      "appAssociation": "NONE"
     }
   ],
   "flutter": {

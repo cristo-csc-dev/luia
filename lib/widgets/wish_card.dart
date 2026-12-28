@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:luia/models/wish_list.dart';
 import 'package:luia/dao/wish_list_dao.dart';
 import 'package:luia/screens/wish/i_have_it_screen.dart';
+import 'reservation_button.dart';
 
 class WishCard extends StatefulWidget {
   final WishItem wishItem;
@@ -172,6 +173,13 @@ class _WishCardState extends State<WishCard> {
   Widget build(BuildContext context) {
     final wishItem = widget.wishItem;
     final wishList = widget.wishList;
+    final actionStyle = ElevatedButton.styleFrom(
+      foregroundColor: Colors.blueGrey,
+      backgroundColor: Colors.blueGrey.shade50,
+      disabledForegroundColor: Colors.blueGrey,
+      disabledBackgroundColor: Colors.blueGrey.shade50,
+      elevation: 0,
+    );
     bool showOptions = 
         ((wishList?.ownerId?? '') == UserAuth.instance.getCurrentUser().uid);
 
@@ -387,8 +395,10 @@ class _WishCardState extends State<WishCard> {
                 ],
               ),
               const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   if (wishItem.productUrl != null &&
                       wishItem.productUrl!.isNotEmpty)
@@ -404,11 +414,15 @@ class _WishCardState extends State<WishCard> {
                       },
                       icon: const Icon(Icons.link, size: 18),
                       label: const Text('Ver en web'),
-                      style: ElevatedButton.styleFrom(
-                        foregroundColor: Colors.blueGrey,
-                        backgroundColor: Colors.blueGrey.shade50,
-                        elevation: 0,
-                      ),
+                      style: actionStyle,
+                    ),
+                  if (!showOptions && wishList?.id != null)
+                    ReservationButton(
+                      style: actionStyle,
+                      owner: wishList!.ownerId,
+                      list: wishList.id!,
+                      item: wishItem.id,
+                      uid: UserAuth.instance.getCurrentUser().uid,
                     ),
                 ],
               ),
