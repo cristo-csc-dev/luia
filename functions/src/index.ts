@@ -96,6 +96,26 @@ function normalizeTags(tags?: string[]): NormalizedTag[] {
 }
 
 // Escuchamos los cambios en el nivel más profundo: los ítems
+export const clearItemReservation = functions.firestore
+  .document("users/{userId}/wishlists/{wishlistId}/items/{itemId}")
+  .onDelete(async (snapshot, context) => {
+    const {userId, wishlistId, itemId} = context.params;
+    if ((await snapshot.ref.get()).exists) return;
+    await db.recursiveDelete(db.doc(
+      `wishReservations/${userId}/lists/${wishlistId}/items/${itemId}`
+    ));
+  });
+
+export const clearListReservations = functions.firestore
+  .document("users/{userId}/wishlists/{wishlistId}")
+  .onDelete(async (snapshot, context) => {
+    const {userId, wishlistId} = context.params;
+    if ((await snapshot.ref.get()).exists) return;
+    await db.recursiveDelete(db.doc(
+      `wishReservations/${userId}/lists/${wishlistId}`
+    ));
+  });
+
 export const syncItemsToGlobalList = functions
   .runWith({maxInstances: 10})
   .firestore
